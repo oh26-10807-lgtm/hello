@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성웅 충무공 이순신 전기: 남해의 영웅</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        .font-serif-kr {
+            font-family: 'Noto Serif KR', serif;
+        }
+        .font-sans-kr {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        
+        /* Smooth transitions */
+        .fade-in-active {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-serif-kr selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Hero / Main cinematic Banner -->
+    <section class="relative min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-b border-slate-900">
+        <!-- Abstract BG patterns -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-amber-500 rounded-full filter blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-indigo-500 rounded-full filter blur-[150px]"></div>
+        </div>
+
+        <!-- Header inside Hero -->
+        <header class="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center z-10">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-amber-600 rounded-lg text-slate-950 shadow-lg">
+                    <i data-lucide="shield" class="w-6 h-6"></i>
+                </div>
+                <span class="text-lg font-black tracking-widest text-amber-500">忠武公 李舜臣</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-sans-kr tracking-wide text-slate-400">
+                <a href="#biography" class="hover:text-amber-500 transition-colors">장군의 생애</a>
+                <a href="#warships" class="hover:text-amber-500 transition-colors">조선 수군의 전력</a>
+                <a href="#battles" class="hover:text-amber-500 transition-colors">3대 대첩</a>
+                <a href="#quotes" class="hover:text-amber-500 transition-colors">충무공의 어록</a>
+            </nav>
+        </header>
+
+        <!-- Hero Content -->
+        <div class="max-w-4xl mx-auto px-6 text-center py-20 z-10 my-auto">
+            <span class="text-amber-500 font-sans-kr font-semibold tracking-[0.4em] uppercase text-sm block mb-4 animate-pulse">구국의 명장, 바다를 지킨 거인</span>
+            <h1 class="text-4xl md:text-7xl font-black text-white leading-tight tracking-wider mb-6">
+                필사즉생<br class="md:hidden"> 필생즉사
+            </h1>
+            <p class="text-amber-100/60 font-serif-kr text-lg md:text-xl italic mb-10 max-w-2xl mx-auto leading-relaxed">
+                "죽고자 하면 살고, 살고자 하면 죽을 것이다. 한 사람이 길목을 잘 지키면 천 명의 군사도 두렵게 할 수 있다."
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 font-sans-kr">
+                <a href="#biography" class="px-8 py-3.5 bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold rounded-xl shadow-lg hover:shadow-amber-600/20 transition-all w-full sm:w-auto flex items-center justify-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    역사 속으로 가기
+                </a>
+                <a href="#quotes" class="px-8 py-3.5 bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-800 hover:border-slate-700 font-semibold rounded-xl transition-all w-full sm:w-auto flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    충무공의 명언 감상
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="w-full text-center pb-8 z-10 flex flex-col items-center gap-2 text-slate-500 font-sans-kr text-xs">
+            <span>아래로 스크롤하여 대서사 탐색</span>
+            <div class="w-1 h-8 bg-slate-900 rounded-full overflow-hidden relative">
+                <div class="absolute top-0 left-0 right-0 h-1/2 bg-amber-500 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Interactive Biography (The Timeline) -->
+    <section id="biography" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-xs font-sans-kr tracking-widest text-amber-500 font-bold uppercase mb-2">Life & History</h2>
+            <h3 class="text-3xl md:text-4xl font-black text-white">이순신 장군의 발자취</h3>
+            <div class="w-12 h-1 bg-amber-600 mx-auto mt-4 rounded-full"></div>
+            <p class="text-slate-400 font-sans-kr text-sm mt-4 leading-relaxed">1545년 출생부터 1598년 전쟁의 종결까지, 조국을 지켜내기 위한 영웅의 숭고했던 헌신을 연대기별로 확인해 보세요.</p>
+        </div>
+
+        <!-- Timeline UI Tabs -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Tab Side Buttons (L: 4 cols) -->
+            <div class="lg:col-span-4 flex flex-col gap-3 font-sans-kr">
+                <button onclick="switchTimeline(0)" id="time-btn-0" class="timeline-btn p-5 rounded-2xl border text-left transition-all duration-300 bg-amber-600/10 border-amber-500/30 text-white">
+                    <span class="block text-xs text-amber-500 font-bold mb-1">1545년 ~ 1591년</span>
+                    <span class="text-md font-bold">청년 이순신과 무관의 시작</span>
+                </button>
+                <button onclick="switchTimeline(1)" id="time-btn-1" class="timeline-btn p-5 rounded-2xl border text-left transition-all duration-300 bg-slate-900/50 border-slate-800 text-slate-400 hover:border-slate-700">
+                    <span class="block text-xs text-slate-500 font-bold mb-1">1592년 ~ 1596년</span>
+                    <span class="text-md font-bold">임진왜란 발발과 전승의 서막</span>
+                </button>
+                <button onclick="switchTimeline(2)" id="time-btn-2" class="timeline-btn p-5 rounded-2xl border text-left transition-all duration-300 bg-slate-900/50 border-slate-800 text-slate-400 hover:border-slate-700">
+                    <span class="block text-xs text-slate-500 font-bold mb-1">1597년</span>
+                    <span class="text-md font-bold">모함의 극복과 13척의 명량 기적</span>
+                </button>
+                <button onclick="switchTimeline(3)" id="time-btn-3" class="timeline-btn p-5 rounded-2xl border text-left transition-all duration-300 bg-slate-900/50 border-slate-800 text-slate-400 hover:border-slate-700">
+                    <span class="block text-xs text-slate-500 font-bold mb-1">1598년</span>
+                    <span class="text-md font-bold">마지막 전투와 성웅의 최후</span>
+                </button>
+            </div>
+
+            <!-- Tab Displays (R: 8 cols) -->
+            <div class="lg:col-span-8 bg-slate-950 border border-slate-900 p-6 md:p-10 rounded-3xl shadow-2xl relative">
+                
+                <!-- Display Section 0 -->
+                <div id="timeline-content-0" class="timeline-content space-y-6 fade-in-active">
+                    <div class="flex items-center justify-between border-b border-slate-900 pb-4">
+                        <span class="text-3xl font-black text-amber-500 font-serif-kr">탄생과 초년기</span>
+                        <span class="px-3 py-1 bg-slate-900 rounded-full text-xs text-slate-400 font-sans-kr">임란 이전</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        이순신은 한양 건천동에서 태어나 자랐습니다. 원래 문관 집안의 자제였으나 무관에 매력을 느껴 무과 시험에 도전했습니다. 한 번의 고배를 마셨지만, 불굴의 의지로 32세의 늦은 나이에 무과에 급제하여 함경도 등 변방 해안과 육상의 요직을 지켰습니다.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        1591년, 류성룡의 천거로 전라좌도 수군절도사로 발탁되어 닥쳐올 왜란의 전운을 감지하고, 수군 전력을 기르고 거북선을 새로 제작하는 등 철저하게 다가올 심판의 위기를 대비했습니다.
+                    </p>
+                    <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-900 text-sm italic text-amber-200/80 flex items-start gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+                        <span>"벼슬자리가 높아지든 낮아지든, 오직 국가를 지킨다는 한 가지 일에만 마음을 쏟아야 한다."</span>
+                    </div>
+                </div>
+
+                <!-- Display Section 1 -->
+                <div id="timeline-content-1" class="timeline-content space-y-6 hidden">
+                    <div class="flex items-center justify-between border-b border-slate-900 pb-4">
+                        <span class="text-3xl font-black text-amber-500 font-serif-kr">임란 발발과 영웅의 구국</span>
+                        <span class="px-3 py-1 bg-slate-900 rounded-full text-xs text-slate-400 font-sans-kr">1592-1596</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        1592년 4월, 임진왜란이 발발하자 이순신 장군은 첫 해전인 옥포 해전을 시작으로 연전연승을 이룩합니다. 사천 해전에서는 비밀병기 '거북선'을 최초로 실전 배치하여 적에게 강력한 공포를 선사했고, 한산도 앞바다에서는 대형 진법인 **학익진**을 바다에 그려내며 왜 정예 수군을 완전히 침몰시켰습니다.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        장군의 완벽한 제해권 수호 덕분에 곡창지대였던 전라도가 무사할 수 있었고, 왜군의 '수륙병진 보급 작전'은 완전히 실패로 돌아가 전쟁의 전세는 뒤집히기 시작했습니다. 이 공로로 삼도수군통제사에 오르게 됩니다.
+                    </p>
+                    <div class="grid grid-cols-3 gap-3 pt-2 text-center font-sans-kr">
+                        <div class="bg-slate-900 p-3 rounded-xl">
+                            <span class="block text-slate-500 text-xs">최초 출정</span>
+                            <span class="font-bold text-amber-400">옥포 해전</span>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-xl">
+                            <span class="block text-slate-500 text-xs">거북선 출현</span>
+                            <span class="font-bold text-emerald-400">사천 해전</span>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-xl">
+                            <span class="block text-slate-500 text-xs">학익진 대첩</span>
+                            <span class="font-bold text-indigo-400">한산도 대첩</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Display Section 2 -->
+                <div id="timeline-content-2" class="timeline-content space-y-6 hidden">
+                    <div class="flex items-center justify-between border-b border-slate-900 pb-4">
+                        <span class="text-3xl font-black text-amber-500 font-serif-kr">모함과 명량 대첩</span>
+                        <span class="px-3 py-1 bg-slate-900 rounded-full text-xs text-slate-400 font-sans-kr">1597</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        조정의 시기와 모함, 왜의 공작으로 인해 이순신 장군은 억울한 죄명을 쓰고 압송되었으며 모진 고문 끝에 백의종군하게 되었습니다. 그가 떠난 조선 수군은 원균의 지휘 아래 칠천량 해전에서 처참하게 전멸당하고 맙니다.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        다시 통제사로 임명되었을 때 남은 배는 단 13척. 선조 임금은 수군을 폐하고 육군에 합류하라 하였으나, 장군은 상소를 올려 거부하고 전라 좌수영 영해인 울돌목(명량)의 거센 소용돌이 조류를 이용하여 133척의 왜군 함대를 궤멸시켰습니다.
+                    </p>
+                    <div class="bg-rose-950/20 p-4 rounded-xl border border-rose-900/30 text-sm text-rose-300 font-sans-kr leading-relaxed">
+                        <strong>"신에게는 아직 열두 척의 배가 남아있사옵니다."</strong> (임전 전 선조에게 올린 상소 중에서)
+                    </div>
+                </div>
+
+                <!-- Display Section 3 -->
+                <div id="timeline-content-3" class="timeline-content space-y-6 hidden">
+                    <div class="flex items-center justify-between border-b border-slate-900 pb-4">
+                        <span class="text-3xl font-black text-amber-500 font-serif-kr">마지막 노량 대첩</span>
+                        <span class="px-3 py-1 bg-slate-900 rounded-full text-xs text-slate-400 font-sans-kr">1598</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        임진왜란의 기나긴 7년 난세가 끝나 가던 1598년 11월, 도요토미 히데요시의 사망으로 일본군이 퇴각하기 시작했습니다. 장군은 "적들을 곱게 돌려보낼 수 없으며, 나라를 파탄 낸 원흉들을 단 한 놈도 살려 보낼 수 없다"는 비장한 결의로 명나라 등 연합군을 설득하여 노량 해안을 막아섰습니다.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        철야 야간 전투가 이어지던 중, 관음포 앞바다에서 난전 속 왜적의 유탄이 충무공의 가슴을 뚫었습니다. 장군은 전황이 급박함을 살피고 군사들의 동요를 막기 위해 위대한 유언을 남기며 조국을 수호하는 해전사상 가장 빛나는 별로 잠들었습니다.
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-sm italic text-amber-400 flex items-start gap-2">
+                        <i data-lucide="skull" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+                        <span>"싸움이 급하니, 결코 내가 죽었다는 사실을 아군에게 알리지 말라."</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Joseon Warships -->
+    <section id="warships" class="py-24 bg-slate-900/40 border-y border-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs font-sans-kr tracking-widest text-amber-500 font-bold uppercase mb-2">Maritime Technology</h2>
+                <h3 class="text-3xl md:text-4xl font-black text-white">조선 수군의 핵심 군선</h3>
+                <div class="w-12 h-1 bg-amber-600 mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-400 font-sans-kr text-sm mt-4">뛰어난 포격 성능을 위해 개발된 판옥선과 근접 돌파에 능했던 거북선은 조선 연안 수호의 결정체였습니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Card 1: Geobukseon (Turtle Ship) -->
+                <div class="bg-slate-950 rounded-3xl border border-slate-800 p-8 shadow-xl hover:border-amber-600/30 transition-all group flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div class="p-3 bg-rose-950/40 text-rose-500 rounded-2xl border border-rose-900/30">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs bg-slate-900 px-3 py-1 rounded-full text-slate-500 font-sans-kr">돌격 쇄선</span>
+                        </div>
+                        <h4 class="text-2xl font-black text-white tracking-wide">거북선 (귀선, 龜船)</h4>
+                        <p class="text-slate-400 font-sans-kr text-sm leading-relaxed">
+                            이순신 장군이 발명한 역사상 가장 창의적인 철갑 형태의 장갑선입니다. 상판에 철판 또는 두꺼운 목판을 덮고 수많은 칼날과 송곳을 꽂아 왜군 특유의 접현 백병전 전술(조총 사격 후 타 배로 넘어가는 전술)을 원천 차단했습니다. 용의 머리(용두)에서는 매운 연기와 천자·지자총통을 동원한 포격을 뿜어내어 적진 한가운데를 마비시켰습니다.
+                        </p>
+                        <ul class="space-y-2 font-sans-kr text-xs text-slate-400 pt-2">
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+                                <span>주요 기능: 적의 본진 돌파 및 공포 극대화</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+                                <span>무기 구성: 용두 총통, 귀갑 철침, 다목적 현측 화포</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2: Panokseon (Board-roofed Ship) -->
+                <div class="bg-slate-950 rounded-3xl border border-slate-800 p-8 shadow-xl hover:border-amber-600/30 transition-all group flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div class="p-3 bg-amber-950/40 text-amber-500 rounded-2xl border border-amber-900/30">
+                                <i data-lucide="anchor" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs bg-slate-900 px-3 py-1 rounded-full text-slate-500 font-sans-kr">다층 주력함</span>
+                        </div>
+                        <h4 class="text-2xl font-black text-white tracking-wide">판옥선 (板屋船)</h4>
+                        <p class="text-slate-400 font-sans-kr text-sm leading-relaxed">
+                            조선 수군의 기둥이자 기본 주력 전투함입니다. 왜선의 평평하고 연약한 하체에 비해 밑바닥이 평평한 평저선 형태로 제자리 회전 반경이 매우 짧고 내구성이 대단히 견고했습니다. 격군(노를 젓는 병사)은 아랫층에서 노를 젓고, 전투병과 포수는 사야가 확보된 높은 상층부 갑판에서 적을 내려다보며 사격하는 입체적 전투 구조였습니다.
+                        </p>
+                        <ul class="space-y-2 font-sans-kr text-xs text-slate-400 pt-2">
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+                                <span>주요 기능: 안정적인 함포 일제 사격</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+                                <span>무기 구성: 황자·현자·지자·천자총통 다수</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The 3 Great Battles -->
+    <section id="battles" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-xs font-sans-kr tracking-widest text-amber-500 font-bold uppercase mb-2">Great Victories</h2>
+            <h3 class="text-3xl md:text-4xl font-black text-white">임란사상 찬란히 빛난 3대 해전</h3>
+            <div class="w-12 h-1 bg-amber-600 mx-auto mt-4 rounded-full"></div>
+            <p class="text-slate-400 font-sans-kr text-sm mt-4">23전 23승 무패의 신화 중에서도 전 세계 해전사에 길이 남은 3대 대승의 역사적 현장입니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans-kr">
+            
+            <!-- Battle 1: Hansando -->
+            <div class="bg-slate-900/30 border border-slate-900 rounded-3xl p-6 hover:bg-slate-900/50 transition-colors">
+                <span class="text-amber-500 font-bold text-xs uppercase block mb-1">1592년 7월 8일</span>
+                <h4 class="text-xl font-bold text-white mb-3">한산도 대첩 (閑山島大捷)</h4>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                    와키자카의 정예 수군을 좁은 견내량에서 넓은 한산도 앞바다로 유인한 뒤, 성벽처럼 배를 포위 배치하는 <strong>'학익진'</strong> 전법을 펼쳤습니다. 적함 59척을 무력화시키고 육상 한양으로의 왜 보급 루트를 완전히 괴멸시켰습니다.
+                </p>
+                <div class="text-[11px] text-amber-500 font-bold border-t border-slate-900 pt-3">
+                    핵심 전술: 위장 후퇴 및 학익진(鶴翼陣) 포위망
+                </div>
+            </div>
+
+            <!-- Battle 2: Myeongnyang -->
+            <div class="bg-slate-900/30 border border-slate-900 rounded-3xl p-6 hover:bg-slate-900/50 transition-colors">
+                <span class="text-amber-500 font-bold text-xs uppercase block mb-1">1597년 9월 16일</span>
+                <h4 class="text-xl font-bold text-white mb-3">명량 대첩 (鳴梁大捷)</h4>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                    칠천량 대패 이후 단 13척의 패잔선만을 이끌고 왜적의 선발대 대함대 133척과 당당히 마주했습니다. 울돌목의 기이하고 좁은 역조류 해역의 흐름을 지혜롭게 관측하여 왜선을 사로잡고 물리친 기적의 세계 해전사 일화입니다.
+                </p>
+                <div class="text-[11px] text-amber-500 font-bold border-t border-slate-900 pt-3">
+                    핵심 전술: 해협 조류 이용 및 극단적 지형 사수
+                </div>
+            </div>
+
+            <!-- Battle 3: Noryang -->
+            <div class="bg-slate-900/30 border border-slate-900 rounded-3xl p-6 hover:bg-slate-900/50 transition-colors">
+                <span class="text-amber-500 font-bold text-xs uppercase block mb-1">1598년 11월 19일</span>
+                <h4 class="text-xl font-bold text-white mb-3">노량 대첩 (露梁大捷)</h4>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                    패하여 철수하고자 하는 고니시 유키나가 등의 왜선을 퇴각로에서 결전 포위 섬멸한 마지막 해전입니다. 조·명 연합 함대를 이끌며 승리를 이끈 끝에, 왜적의 비열한 탄환에 맞아 전사하며 7년 전역의 위대한 마침표를 장식했습니다.
+                </p>
+                <div class="text-[11px] text-amber-500 font-bold border-t border-slate-900 pt-3">
+                    핵심 전술: 야간 화공 기습 및 조명 연합 포위전
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 4: Interactive Quote Generator -->
+    <section id="quotes" class="py-24 bg-gradient-to-b from-slate-950 to-slate-900 border-t border-slate-900">
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-8">
+            <div class="space-y-2">
+                <h2 class="text-xs font-sans-kr tracking-widest text-amber-500 font-bold uppercase">Admiral's Mind</h2>
+                <h3 class="text-3xl font-black text-white">이순신 장군의 고결한 마음</h3>
+                <div class="w-12 h-1 bg-amber-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Interactive Widget Card -->
+            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden min-h-[220px] flex flex-col justify-between">
+                <!-- Watermark quote mark -->
+                <span class="absolute top-4 left-6 text-slate-900 text-9xl font-serif pointer-events-none">“</span>
+                
+                <div class="z-10 relative">
+                    <p id="quote-box" class="text-lg md:text-2xl text-slate-100 font-serif-kr italic leading-relaxed min-h-[80px]">
+                        "집안이 나쁘다고 말하지 마라. 나는 몰락한 역적의 가문에서 태어나 가난 때문에 외갓집에서 자라났다."
+                    </p>
+                    <p id="quote-desc" class="text-xs text-amber-500/80 font-sans-kr tracking-wide mt-6">
+                        - 훗날 삶을 돌아보며 스스로를 다잡았던 충무공의 사색
+                    </p>
+                </div>
+
+                <div class="z-10 pt-8 border-t border-slate-900/60 mt-6 flex justify-center">
+                    <button id="quote-btn" class="px-6 py-2.5 bg-amber-600 hover:bg-amber-500 text-slate-950 font-sans-kr font-bold text-xs rounded-xl transition-all shadow-md hover:shadow-amber-500/20 flex items-center gap-2">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> 다음 명언 감상하기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 px-6 text-center text-slate-500 font-sans-kr text-xs">
+        <div class="max-w-7xl mx-auto space-y-4">
+            <div class="flex justify-center gap-4 text-sm text-slate-400">
+                <a href="#biography" class="hover:text-amber-500 transition-colors">장군의 생애</a>
+                <span class="text-slate-800">|</span>
+                <a href="#warships" class="hover:text-amber-500 transition-colors">군선 테크놀로지</a>
+                <span class="text-slate-800">|</span>
+                <a href="#battles" class="hover:text-amber-500 transition-colors">3대 대첩</a>
+            </div>
+            <p>© 2026 충무공 이순신 전역 역사 보존 위원회. 이 인터랙티브 페이지는 Tailwind CSS로 웅장하게 구성되었습니다.</p>
+        </div>
+    </footer>
+
+    <!-- Script for Dynamic Tabs & Interactive Widget -->
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // 1. Timeline Tab Navigation Logic
+        function switchTimeline(index) {
+            // Hide all content blocks
+            document.querySelectorAll('.timeline-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('fade-in-active');
+            });
+
+            // Show active content block
+            const targetContent = document.getElementById(`timeline-content-${index}`);
+            targetContent.classList.remove('hidden');
+            targetContent.classList.add('fade-in-active');
+
+            // Reset all buttons style
+            document.querySelectorAll('.timeline-btn').forEach(btn => {
+                btn.className = "timeline-btn p-5 rounded-2xl border text-left transition-all duration-300 bg-slate-900/50 border-slate-800 text-slate-400 hover:border-slate-700";
+            });
+
+            // Set active button style
+            const targetBtn = document.getElementById(`time-btn-${index}`);
+            targetBtn.className = "timeline-btn p-5 rounded-2xl border text-left transition-all duration-300 bg-amber-600/10 border-amber-500/30 text-white";
+        }
+
+        // 2. Famous Sayings/Quotes Array
+        const admiralQuotes = [
+            {
+                text: "집안이 나쁘다고 말하지 마라. 나는 몰락한 역적의 가문에서 태어나 가난 때문에 외갓집에서 자라났다.",
+                desc: "조선 조정의 시련과 불우한 환경을 극복해 낸 이순신의 회고"
+            },
+            {
+                text: "머리가 나쁘다고 말하지 마라. 나는 첫 무과 시험에서 낙방하고 서른두 살의 늦은 나이에야 겨우 급제했다.",
+                desc: "실패와 굴복 없이 도전을 이어갔던 충무공의 인생관"
+            },
+            {
+                text: "벼슬이 낮고 힘이 없다고 한탄하지 마라. 나는 14년 동안 변방의 하급 군관으로 전전했으나 단 한 순간도 임무를 게을리 하지 않았다.",
+                desc: "주어진 책무를 결코 흔들림 없이 수호했던 청렴의 마음"
+            },
+            {
+                text: "적의 대함대가 몰려온다고 무서워하지 마라. 신에게는 아직 열두 척의 배가 남아있사옵니다.",
+                desc: "명량 대전 전 선조 임금에게 올렸던 절개의 소신"
+            },
+            {
+                text: "싸움이 지금 절정에 달하였으니, 내가 죽었다는 사실을 절대 적에게 알리지 말고 계속 전고를 울려라.",
+                desc: "마지막 순간까지 부하들의 생명과 구국을 염려했던 충무공의 유언"
+            },
+            {
+                text: "장수가 되어서 국가를 지키지 못한다면 비록 천년을 산다 한들 무슨 소용이 있겠는가.",
+                desc: "개인의 안위보다 구국의 무거운 충심을 앞세운 가치관"
+            }
+        ];
+
+        let currentQuoteIndex = 0;
+        const quoteBox = document.getElementById('quote-box');
+        const quoteDesc = document.getElementById('quote-desc');
+        const quoteBtn = document.getElementById('quote-btn');
+
+        quoteBtn.addEventListener('click', () => {
+            // Apply simple fade effect
+            quoteBox.style.opacity = 0;
+            quoteDesc.style.opacity = 0;
+
+            setTimeout(() => {
+                currentQuoteIndex = (currentQuoteIndex + 1) % admiralQuotes.length;
+                const nextQuote = admiralQuotes[currentQuoteIndex];
+                
+                quoteBox.textContent = `"${nextQuote.text}"`;
+                quoteDesc.textContent = `- ${nextQuote.desc}`;
+                
+                quoteBox.style.opacity = 1;
+                quoteDesc.style.opacity = 1;
+            }, 250);
+        });
+
+        // Add smooth opacity transition style for quote fade effect
+        quoteBox.style.transition = 'opacity 0.25s ease-out';
+        quoteDesc.style.transition = 'opacity 0.25s ease-out';
+    </script>
+</body>
+</html>
